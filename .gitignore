@@ -1,0 +1,28 @@
+﻿# Ambiente virtual
+venv/
+env/
+
+# Variaveis de ambiente sensiveis
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Dados brutos e processados
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Logs
+logs/*.log
+!logs/.gitkeep
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
