@@ -249,19 +249,9 @@ ORDER BY pontos DESC, saldo_gols DESC;
 
 ---
 
-## Melhorias Futuras
-
-- Automatizar a execução periódica do pipeline (ex: agendamento via cron/Task Scheduler)
-- Adicionar testes automatizados (pytest) para as funções de transformação
-- Criar uma camada de visualização (dashboard simples com Streamlit ou Flask)
-- Adicionar suporte a múltiplas temporadas/competições
-- Implementar cache local para reduzir chamadas à API (rate limiting)
-
----
-
 ##  Autor
 
 Desenvolvido como projeto de portfólio.
 
 **[Jose Miguel]**
-[LinkedIn](https://linkedin.com/in/seu-usuario) • [GitHub](https://github.com/SEU_USUARIO)
+[LinkedIn](https://www.linkedin.com/in/jmigueldev) • [GitHub](https://github.com/jmiguelldev)
