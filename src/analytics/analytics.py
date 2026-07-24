@@ -6,7 +6,7 @@ para formatacao das tabelas.
 
 import pandas as pd
 
-from src.database.connection import get_connection
+from src.database.connection import get_engine
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
@@ -106,8 +106,8 @@ def _executar_query(query: str) -> pd.DataFrame:
     Returns:
         pd.DataFrame: resultado da consulta.
     """
-    with get_connection() as conn:
-        return pd.read_sql(query, conn)
+    engine = get_engine()
+    return pd.read_sql(query, engine)
 
 
 def obter_classificacao() -> pd.DataFrame:
@@ -161,5 +161,5 @@ def exibir_relatorio_completo() -> None:
 
 
 if __name__ == "__main__":
-    # python -m src.analytics.analytics
+    
     exibir_relatorio_completo()

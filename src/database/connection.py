@@ -11,11 +11,15 @@ from typing import Generator
 import mysql.connector
 from mysql.connector import MySQLConnection
 from mysql.connector.errors import Error as MySQLError
+from sqlalchemy import create_engine
+from sqlalchemy.engine import Engine
 
 from src.config import DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD
 from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
+
+_engine: Engine | None = None
 
 
 @contextmanager
@@ -58,6 +62,29 @@ def get_connection() -> Generator[MySQLConnection, None, None]:
             logger.info("Conexao com o banco encerrada.")
 
 
+def get_engine() -> Engine:
+    """
+    Retorna uma engine SQLAlchemy (criada uma unica vez e reaproveitada),
+    usada para leituras com Pandas (ex: pd.read_sql), que exige uma
+    conexao compativel com SQLAlchemy para evitar o UserWarning emitido
+    quando se passa uma conexao mysql.connector "crua".
+
+    Returns:
+        Engine: engine SQLAlchemy conectada ao banco configurado no .env.
+    """
+    global _engine
+
+    if _engine is None:
+        url = (
+            f"mysql+mysqlconnector://{DB_USER}:{DB_PASSWORD}"
+            f"@{DB_HOST}:{DB_PORT}/{DB_NAME}"
+        )
+        _engine = create_engine(url)
+        logger.info("Engine SQLAlchemy criada para leituras com Pandas.")
+
+    return _engine
+
+
 def testar_conexao() -> bool:
     """
     Testa se a conexao com o banco esta funcionando corretamente.
@@ -78,8 +105,7 @@ def testar_conexao() -> bool:
 
 
 if __name__ == "__main__":
-    # Permite rodar este arquivo diretamente para testar a conexao:
-    # python -m src.database.connection
+    
     if testar_conexao():
         print("Conexao com o MySQL funcionando corretamente!")
     else:
